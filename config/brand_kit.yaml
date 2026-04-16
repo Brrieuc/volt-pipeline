@@ -1,0 +1,105 @@
+brand:
+  name: VOLT
+  tagline: "L'énergie dans chaque assiette."
+  category: food  # marque de pâtes premium
+  universe: sport_energy
+
+# ─── Identité visuelle ────────────────────────────────────────────────────────
+colors:
+  primary: "#F5E642"      # Jaune électrique VOLT
+  background: "#0D0D0D"   # Noir profond
+  text: "#FFFFFF"         # Blanc pur
+  accent: "#F5E642"       # Jaune pour CTA / highlights
+  secondary: "#1A1A1A"    # Noir secondaire (cards, panels)
+
+typography:
+  headline_style: "bold, uppercase, compressed"
+  body_style: "clean, modern, sans-serif"
+  font_weight: "900 for titles, 400 for body"
+  letter_spacing: "tight for impact headlines"
+
+logo:
+  path: "assets/volt_logo.png"   # à placer dans assets/
+  position: "top-right"
+  size_pct: 12                   # 12% de la largeur frame
+  opacity: 0.95
+
+# ─── Format vidéo cible ───────────────────────────────────────────────────────
+video:
+  aspect_ratio: "9:16"
+  resolution: "1080x1920"
+  fps: 30
+  duration_min_s: 15
+  duration_max_s: 60
+  safe_zone_top_pct: 10      # éviter le cut UI TikTok/Reels
+  safe_zone_bottom_pct: 20
+
+# ─── Territoire créatif ───────────────────────────────────────────────────────
+creative:
+  tone:
+    - électrique
+    - intense
+    - authentique
+    - motivant
+    - "sans bullshit"
+  mood:
+    - "énergie brute"
+    - "performance maximale"
+    - "sport culture"
+    - "everyday athlete"
+
+  sports_focus:
+    primary:
+      - football
+      - basketball
+      - padel
+      - crossfit
+      - running
+    secondary:
+      - tennis
+      - natation
+      - cyclisme
+      - ski
+
+  visual_style:
+    - "slow-motion explosif"
+    - "contraste fort noir/jaune"
+    - "grain cinématographique léger"
+    - "mouvements fluides mais puissants"
+    - "mise en scène urbaine et stade"
+
+  forbidden:
+    - "images génériques de pâtes family-friendly"
+    - "fond blanc studio fade"
+    - "stock photos sportifs souriants sur fond blanc"
+    - "couleurs pastels"
+    - "musique lounge/elevator"
+
+# ─── Voice & Audio ────────────────────────────────────────────────────────────
+voice:
+  language: "fr-FR"
+  style: "confident, direct, énergique"
+  gender_preference: "neutral / masculine-leaning"
+  speed: 1.05           # légèrement plus rapide que neutre
+  music_energy: high    # low | medium | high
+
+# ─── Messaging ────────────────────────────────────────────────────────────────
+messaging:
+  hooks:
+    - "Les pâtes de l'effort."
+    - "Charge tes glucides. Charge ta performance."
+    - "VOLT. Carburant des champions ordinaires."
+    - "T'as donné tout ? Recharge avec VOLT."
+  cta_default: "VOLT — Disponible en GMS et sur volt-pasta.fr"
+
+# ─── Prompt style guide (injecté dans creative_agent) ────────────────────────
+prompt_style_guide:
+  image: >
+    Ultra-realistic sport photography style. Subject in intense physical effort,
+    dramatic lighting with strong shadows. VOLT yellow (#F5E642) as accent color.
+    Dark background (#0D0D0D). Cinematic grain. 9:16 vertical format.
+    NO white backgrounds, NO stock-photo smiles.
+  video: >
+    Slow-motion athletic movement transitioning to explosive burst of speed.
+    Color grade: deep blacks, electric yellow highlights.
+    Urban or stadium environment. Handheld feel, 30fps stabilized.

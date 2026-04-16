@@ -1,0 +1,107 @@
+# ─── Provider Registry ────────────────────────────────────────────────────────
+# Chaque section définit le provider actif par type + ses paramètres.
+# Le ProviderRegistry charge cette config au runtime.
+
+# ─── Policies ─────────────────────────────────────────────────────────────────
+policies:
+  cheap:
+    description: "Coût minimal — idéal pour dev, tests de volume et itérations rapides"
+    llm: claude_haiku
+    image: flux
+    video: kling
+    voice: elevenlabs
+
+  premium:
+    description: "Qualité maximale — production finale et contenu hero"
+    llm: claude_sonnet
+    image: gpt_image
+    video: runway
+    voice: elevenlabs
+
+  custom:
+    description: "Mix personnalisé — éditable manuellement"
+    llm: claude_sonnet
+    image: flux
+    video: runway
+    voice: elevenlabs
+
+# ─── Providers ────────────────────────────────────────────────────────────────
+providers:
+  llm:
+    claude_sonnet:
+      module: providers.llm.claude_sonnet
+      class: ClaudeSonnetProvider
+      model: claude-sonnet-4-6
+      max_tokens: 4096
+      temperature: 0.8
+
+    claude_haiku:
+      module: providers.llm.claude_haiku
+      class: ClaudeHaikuProvider
+      model: claude-haiku-4-5-20251001
+      max_tokens: 2048
+      temperature: 0.8
+
+  image:
+    flux:
+      module: providers.image.flux
+      class: FluxProvider
+      model: flux-1.1-pro
+      width: 1080
+      height: 1920
+      steps: 28
+      guidance: 3.5
+
+    gpt_image:
+      module: providers.image.gpt_image
+      class: GPTImageProvider
+      model: gpt-image-1
+      size: "1024x1792"
+      quality: high
+
+    ideogram:
+      module: providers.image.ideogram
+      class: IdeogramProvider
+      model: V_2
+      resolution: RESOLUTION_1080_1920
+      style_type: REALISTIC
+
+    stability:
+      module: providers.image.stability
+      class: StabilityProvider
+      model: sd3-large-turbo
+      aspect_ratio: "9:16"
+      output_format: png
+
+  video:
+    runway:
+      module: providers.video.runway
+      class: RunwayProvider
+      model: gen4_turbo
+      duration: 10
+      ratio: "720:1280"
+
+    kling:
+      module: providers.video.kling
+      class: KlingProvider
+      model: kling-v1-5
+      duration: 10
+      aspect_ratio: "9:16"
+      mode: std
+
+  voice:
+    elevenlabs:
+      module: providers.voice.elevenlabs
+      class: ElevenLabsProvider
+      model: eleven_multilingual_v2
+      stability: 0.4
+      similarity_boost: 0.8
+      style: 0.6
+      use_speaker_boost: true
+
+# ─── Retry / fallback ─────────────────────────────────────────────────────────
+fallback:
+  enabled: true
+  max_retries: 3
+  retry_delay_s: 2
+  on_failure: log_and_skip   # log_and_skip | raise | fallback_provider
